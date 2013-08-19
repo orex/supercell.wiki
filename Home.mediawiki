@@ -1,0 +1,296 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<!-- Manual page created with latex2man on Mon Aug 19 13:21:59 CEST 2013
+** Author of latex2man: Juergen.Vollmer@informatik-vollmer.de
+** NOTE: This file is generated, DO NOT EDIT. -->
+<html>
+<head><title>SUPERCELL</title>
+</head><body bgcolor="white">
+<h1 align=center>
+supercell -<br>
+ A Scientific Tool 
+</h1>
+<h4 align=center>Kirill Okhotnikov, Sylvian Cadars </h4>
+<h4 align=center>2013/09/01</h4>
+<h4 align=center>Version 0.1</h4>
+<p>
+<tt>supercell</tt>
+is a tool to convert a crystallographic structure with partial occupancy and/or vacancies to ordinary supercell structure suitable for calculations. 
+<h3>Table of Contents</h3>
+<ul>
+<li><a href="#section_1">Synopsis </a></li>
+<li><a href="#section_2">Description </a></li>
+<li><a href="#section_3">Options </a></li>
+<li><a href="#section_4">Files </a></li>
+<li><a href="#section_5">Examples </a></li>
+<li><a href="#section_6">Requirements </a></li>
+<li><a href="#section_7">Bugs </a></li>
+<li><a href="#section_8">See Also </a></li>
+<li><a href="#section_9">Version </a></li>
+<li><a href="#section_10">License and Copyright </a></li>
+<li><a href="#section_11">Author </a></li>
+</ul>
+<p>
+<h2><a name="section_1">Synopsis</a></h2>
+
+<p>
+<tt>supercell</tt>
+<b>-h, --help</b><br>
+
+<tt>supercell</tt>
+[<b>OPTIONS</b>]
+<font class="optstyle">-i </font><font class="argstyle">input-file</font>
+<br>
+<tt>supercell</tt>
+[<b>OPTIONS</b>]
+<font class="optstyle">--input=</font><font class="argstyle">input-file</font>
+<br>
+<p>
+<h2><a name="section_2">Description</a></h2>
+
+<tt>supercell</tt>
+reads the file <i>infile</i>
+and writes <i>outfile</i>.
+The 
+input must be a LaTeX document using the <tt>latex2man</tt>
+LaTeXpackage. 
+<tt>Latex2man</tt>
+translates that document into the <font class="commandname">troff</font>(1)
+format using 
+the <b>-man</b>
+macro package. 
+<p>
+Using the <b>-H</b>
+option, HTML code can be produced, instead of 
+<font class="commandname">troff</font>(1).
+With this option you can, optionally, specify a <i>CSSfile</i>
+as an argument. 
+CSS (Cascading Style Sheets) allows you to control the appearance of the resulting HTML page. 
+See below for the names of CSS classes that are included in the HTML tags as attributes. 
+<p>
+Using the <b>-T</b>
+option, TexInfo code can be produced, instead of 
+<font class="commandname">troff</font>(1).
+<p>
+Using the <b>-M</b>
+option, <font class="commandname">troff</font>(1)
+input is produced. 
+<p>
+Using the <b>-L</b>
+option, LaTeX ouput can be produced, instead of 
+<font class="commandname">troff</font>(1).
+<p>
+<h2><a name="section_3">Options</a></h2>
+
+<dl compact>
+<p>
+<dt><b>-h</b>, <b>--help</b>
+</dt>
+<dd> 
+Print help message and exit the program. 
+<p>
+</dd>
+<dt><font class="optstyle">-v </font><font class="argstyle">level</font>, <font class="optstyle">--verbose=</font><font class="argstyle">level</font>
+</dt>
+<dd> 
+Change verbosity level from default 1. Level 0 - quiet mode, only error output. Level 1 suggested for regular users. Higher levels suggested to developers, bug tracking and long program execution times. 
+<p>
+</dd>
+<dt><font class="optstyle">-i </font><font class="argstyle">input-file</font>, <font class="optstyle">--input=</font><font class="argstyle">input-file</font>
+</dt>
+<dd> 
+Required options. Input file with in CIF format. Only one file can be specified. 
+<p>
+</dd>
+<dt><b>-d</b>, <b>--dry-run</b>
+</dt>
+<dd> 
+The option is highly recommended for the first run of the program with new input specified. 
+With the option the program will do everything, but not write file. Be careful, if you switched <b>-m</b>,
+<b>--merge-by-distance</b>
+option. With the option dry-run should go through all crystal structures. So, it can take time. 
+<p>
+</dd>
+<dt><font class="optstyle">-s </font><font class="argstyle">cell-size</font>, <font class="optstyle">--cell-size=</font><font class="argstyle">cell-size</font>
+</dt>
+<dd> 
+The option specifies the size of supercell. The format is AxBxC, where A, B, C are positive integer multipliers of a, b and c vectors of input sell. Default is "1x1x1". 
+<p>
+</dd>
+<dt><font class="optstyle">-c </font><font class="argstyle">balance-type</font>, <font class="optstyle">--charge-balance=</font><font class="argstyle">balance-type</font>
+</dt>
+<dd> 
+The option helps you to charge balance the system. Be careful, charge balancing with wrong input charges will make output system composition far from desired or it can freeze the program. The possible arguments are 
+<ul compact>
+<dt>no</dt>
+<dd> No charge balancing. The option will set all charges to zero. 
+</dd>
+<dt>try</dt>
+<dd> Default. Try to charge balance system, if all charges known and initial system is not charged. 
+</dd>
+<dt>yes</dt>
+<dd> Check input file first for charges, if not exists use formal one. 
+</dd>
+<dt>form</dt>
+<dd> Experimental. Formal charges from internal <tt>openbabel</tt>
+database. Current version of <tt>openbabel</tt>
+provides charges only for few elements. 
+</li>
+</ul>
+<p>
+</dd>
+<dt><font class="optstyle">-p </font><font class="argstyle">labels-properties</font>, <font class="optstyle">--property=</font><font class="argstyle">labels-properties</font>
+</dt>
+<dd> 
+The option will allow you to specify some properties of atoms with specific label manually. The option allows you to use simple of extended syntax. 
+<ul compact>
+<li>Simple: &lt;label&gt;:&lt;property_name&gt;[=&lt;property_value&gt;]. 
+</li>
+<li>Extended: "&lt;OPT&gt;(&lt;labels&gt;):{&lt;properties&gt;}". DONT forget to put extended syntax in quotes. 
+</li>
+</ul>
+Where &lt;label&gt; is a label of atom, which property you want to change, &lt;labels&gt; set of space separate labels. &lt;OPT&gt; is type of string processing you want to set for labels. The possible values of &lt;OPT&gt; are 
+<ul compact>
+<dt>p</dt>
+<dd> Treat the labels in parenthesis like a plain string. 
+</dd>
+<dt>w, ""</dt>
+<dd> Default for simple syntax. Treat the labels in parenthesis like a wild card. For example, N* means all labels, starting with N: N1, N12, but also Na3. You can use * - any numbers of any symbol and ? - any symbol (exactly one). 
+</dd>
+<dt>r</dt>
+<dd> Treat the labels in parenthesis like a Perl Regex. Syntax description you can find at <a href ="http://en.wikipedia.org/wiki/Regular_expression"><tt>http://en.wikipedia.org/wiki/Regular_expression</tt></a>.
+</li>
+</ul>
+The &lt;property_name&gt; is a name of the property you want to set for all specified atoms. Some properties can have values, which you should set using equal symbol. The properties can be 
+<ul compact>
+<dt>c[charge]</dt>
+<dd> Set charge of atoms with specified label(s). Floaing-point value in elementary charge units. 
+</dd>
+<dt>p[opulation]</dt>
+<dd> Number of atoms with specific label(s) in output supercell structure. 
+</dd>
+<dt>[not]fixed</dt>
+<dd> Exclude atoms from combinations. The output file will contain partial occupancy sites. 
+</li>
+</ul>
+Some fancy examples you can find below. 
+<p>
+</dd>
+<dt><font class="optstyle">-t </font><font class="argstyle">tolerance</font>, <font class="optstyle">--tolerance=</font><font class="argstyle">tolerance</font>
+</dt>
+<dd> 
+An argument of the option specify the maximum distance between sites, which will be treated like equivalent. Check carefully output of <tt>supercell</tt>
+before changing the parameter. Default <font class="optstyle"></font><font class="argstyle">tolerance</font>=0.75.
+<p>
+</dd>
+<dt><b>-m </b>, <b>--merge-by-distance</b>
+</dt>
+<dd> 
+The option allows you significantly decrease the number of output structures. Applying the option you will switch on merge algorithm, which will merge structures with the same set of distances between sites with specific label. Be careful, the algorithm requires all unique structures to be stored in memory (usually 10^4 - 10^5 unique structures per 1Gb RAM). Also the algorithm can decrease the speed. For cases with more than 10^4 of total combination it is recommended to treat execution of <tt>supercell</tt>
+using verbosity level 2 or higher. 
+<p>
+</dd>
+<dt><font class="optstyle">-n </font><font class="argstyle">count</font>, <font class="optstyle">--store-structures=</font><font class="argstyle">count</font>
+</dt>
+<dd> 
+An argument of the option is the average number of structures to be stored on disk. If the total number of structures it too high to be stored you can specify the option with a positive argument to switch the random picked algorithm. On each stage the new structure generated the algorithm will accept the structure with probability p=<font class="optstyle"></font><font class="argstyle">count</font>/total-number-of-combination.
+So, the output structures distribution can be described with binomial distribution F(k, p, count). If you are using the algorithm with merge algorithm <font class="optstyle">-m</font><font class="argstyle"></font>
+this algorithm will run first. 
+<p>
+</dd>
+<dt><font class="optstyle">-o </font><font class="argstyle">output-prefix</font>, <font class="optstyle">--output=</font><font class="argstyle">output-prefix</font>
+</dt>
+<dd> 
+The options specify output file name prefix. The prefix can contain folder name but the folder should be created before run the program. For example, --output=myfolder/myfiles. The output files will be created according to templates. Fon non merging run the template will be <output-prefix>_ind<index>.cif. For merging run the template will be <output-prefix>_ind<index>_w<weight>.cif, where <weight> - number of the structures merged to the structure. Be careful, all existing files with mask "<output-prefix>*.cif" will be deleted during not dry-run. 
+<p>
+</dd>
+</dl>
+<p>
+<h2><a name="section_4">Files</a></h2>
+
+<p>
+<dl compact>
+<dt><tt>somthing</tt>
+</dt>
+<dd> The LaTeX file containing this Man-page. 
+</dd>
+<dt><a href ="1.pdf"><tt>1.pdf</tt></a>
+</dt>
+<dd> The PDF version of this document. 
+</dd>
+</dl>
+<p>
+<h2><a name="section_5">Examples</a></h2>
+
+<p>
+<h2><a name="section_6">Requirements</a></h2>
+
+<p>
+<dl compact>
+<dt>openbabel</dt>
+<dd> Need. 
+</dd>
+</dl>
+<p>
+<h2><a name="section_7">Bugs</a></h2>
+
+<p>
+<dl compact>
+In case of huge (more than 10^9) number of total combaintions <tt>supercell</tt> can work quite slow or even freeze. The situation most of the time appears with large supresses. Always try small cells first.
+</li>
+If you are merging significant number of combinations ( more than 10^5) the program can make get all available physical memory and freeze your system. Control <tt>supercell</tt> with <tt>top</tt> etc.
+<p>
+</dd>
+</dl>
+<p>
+<h2><a name="section_8">See Also</a></h2>
+
+<p>
+<font class="commandname">openbabel</font>(1).
+<p>
+<h2><a name="section_9">Version</a></h2>
+
+<p>
+Version: 0.1 of 2013/09/01.
+<p>
+<h2><a name="section_10">License and Copyright</a></h2>
+
+<p>
+<dl compact>
+<dt>Copyright</dt>
+<dd> 
+All rights to the program belongs to authors. 
+<p>
+</dd>
+<dt>License</dt>
+<dd> This program can be redistributed and/or modified under the 
+terms of the LaTeX Project Public License Distributed from CTAN archives 
+in directory <tt>macros/latex/base/lppl.txt</tt>;
+either version 1 of the 
+License, or any later version. 
+<p>
+</dd>
+<dt>Misc</dt>
+<dd> 
+The actual version of <tt>supercell</tt>
+may be found on my homepage<br>
+
+<a href ="https://github.com/orex/supercell"><tt>https://github.com/orex/supercell</tt></a>.
+<p>
+</dd>
+</dl>
+<p>
+<h2><a name="section_11">Author</a></h2>
+
+Kirill Okhotnikov, e-mail: <a href ="mailto:kirill.okhotnikov@gmail.com"><tt>kirill.okhotnikov@gmail.com</tt></a>
+<br>
+Sylvian Cadars, e-mail: <a href ="mailto:sylvian.cadars@cnrs-orleans.fr"><tt>sylvian.cadars@cnrs-orleans.fr</tt></a>
+<br>
+CEMHTI - UPR3079 CNRS Site Haute Temperature <br>
+
+1D avenue de la Recherche Scientifique <br>
+
+45071 Orleans Cedex 2 France 
+<p>
+</body>
+</html>
+<!-- NOTE: This file is generated, DO NOT EDIT. -->
