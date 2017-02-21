@@ -1,10 +1,11 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
-<!-- Manual page created with latex2man on Mon Aug 19 13:21:59 CEST 2013
-** Author of latex2man: Juergen.Vollmer@informatik-vollmer.de
-** NOTE: This file is generated, DO NOT EDIT. -->
-<html>
-<head><title>SUPERCELL</title>
-</head><body bgcolor="white">
+<h1 align=center>
+The latest version of manual, tutorials and compiled program for Linux and Mac platform you can find at
+</h1>
+
+<h1 align=left>
+<a href ="https://orex.github.io/supercell/"><tt>https://orex.github.io/supercell/</tt></a>
+</h1>
+
 <h1 align=center>
 supercell -<br>
  A Scientific Tool 
@@ -290,7 +291,3 @@ CEMHTI - UPR3079 CNRS Site Haute Temperature <br>
 1D avenue de la Recherche Scientifique <br>
 
 45071 Orleans Cedex 2 France 
-<p>
-</body>
-</html>
-<!-- NOTE: This file is generated, DO NOT EDIT. -->
